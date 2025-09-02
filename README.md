@@ -83,6 +83,7 @@ Pretraining: Achieved significant reduction in perplexity on Falcon RefinedWeb s
 ![Pretraining loss curve](assets/pretraining-loss-curve-grematter.png)
 
 Fine-tuning: Further decreased perplexity (33 -> 9) on UltraChat.
+![Sample Generation](assets/sample_generation.png)
 
 ### Scope and Goals
 
