@@ -5,6 +5,8 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
+import wandb
+
 from dataset import get_dataloader
 from model import GreyMatter
 
@@ -100,6 +102,13 @@ def train(model, train_loader, val_loader, config, warmup_steps=1000):
                 print(f"Epoch {epoch+1}/{config['num_epochs']}, Step {batch_idx}, "
                       f"Loss: {loss.item():.4f}, Perplexity: {current_perplexity:.2f}, "
                       f"LR: {current_lr:.6f}")
+                wandb.log({
+                    "train/epoch": (epoch+1)/config['num_epochs'],
+                    "train/step": batch_idx,
+                    "train/loss": float(f"{loss.item():.4f}"),
+                    "train/learning_rate": float(f"{current_lr:.6f}"),
+                    "train/perplexity": float(f"{current_perplexity:.2f}")
+                })
 
 
         average_train_loss = epoch_train_loss / num_batches
@@ -136,6 +145,13 @@ def train(model, train_loader, val_loader, config, warmup_steps=1000):
         print(f"Val Loss: {average_val_loss:.4f} | Val Perplexity: {val_perplexity:.2f}")
         print(f"Global Step: {global_step}")
         print("-" * 60)
+
+        wandb.log({
+            "val/epoch": epoch+1,
+            "val/loss": float(f"{average_val_loss:.4f}"),
+            "val/perplexity": float(f"{val_perplexity:.2f}"),
+            "val/global_step": global_step
+        })
         
         if (epoch + 1) % 2 == 0:
             checkpoint_path = f'checkpoint_epoch_{epoch+1}.pt'
@@ -161,6 +177,7 @@ def train(model, train_loader, val_loader, config, warmup_steps=1000):
     }
 
 def main():
+    wandb.login()
     config = {
         'vocab_size': 25000,
         'seq_len': 1024,
@@ -190,6 +207,9 @@ def main():
     )
 
     print(model.get_parameter_count())
+
+    n_params = model.get_parameter_count()[0]
+    wandb.init(project=f"greymatter-pretraining-{n_params}", config=config)
 
     train_path, val_path = prepare_train_val_split(data_path="120m.txt", train_percent=config["train_split"])
     

@@ -1,7 +1,5 @@
 .DS_Store
 .vscode
-*.txt
-*.json
 *.jsonl
 *.jsonl.gz
 
