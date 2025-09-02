@@ -191,9 +191,9 @@ def main():
 
     wandb.init(project=f"greymatter-pretraining-{n_params}", config=config)
 
-    # Load pre-trained checkpoint
+    # Load pre-trained checkpoint (download from https://huggingface.co/johnsonarokiadoss52197/greymatter-123M/resolve/main/greymatter-123m-base.pt)
     print("Loading pre-trained checkpoint...")
-    checkpoint = torch.load("checkpoint_epoch_2.pt", map_location="cpu")
+    checkpoint = torch.load("greymatter-123m-base.pt", map_location="cpu")
     model.load_state_dict(checkpoint['model_state_dict'])
     print("Pre-trained model loaded successfully!")
     

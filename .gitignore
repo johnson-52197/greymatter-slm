@@ -2,6 +2,7 @@
 .vscode
 *.jsonl
 *.jsonl.gz
+*.pt
 
 *.ipynb_checkpoints
 

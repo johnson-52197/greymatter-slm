@@ -45,6 +45,7 @@ model = GreyMatter(
     dropout=config["dropout"]
 )
 device = config["device"]
+# download from https://huggingface.co/johnsonarokiadoss52197/greymatter-123M/resolve/main/greymatter-123m-sft.pt
 checkpoint = torch.load("greymatter-123m-sft.pt", map_location="cpu")
 model.load_state_dict(checkpoint['model_state_dict'])
 model.eval()

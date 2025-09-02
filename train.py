@@ -12,7 +12,7 @@ from model import GreyMatter
 
 # prepare dataset
 # data.txt -> train.txt, val.txt
-def prepare_train_val_split(data_path="120m.txt", train_percent=0.9):
+def prepare_train_val_split(data_path="fineweb_subset.txt", train_percent=0.9):
     # train.txt, val.txt exists skip
     path = os.path.dirname(data_path)
     train_path = os.path.join(path, "train.txt")
@@ -211,7 +211,7 @@ def main():
     n_params = model.get_parameter_count()[0]
     wandb.init(project=f"greymatter-pretraining-{n_params}", config=config)
 
-    train_path, val_path = prepare_train_val_split(data_path="120m.txt", train_percent=config["train_split"])
+    train_path, val_path = prepare_train_val_split(data_path="fineweb_subset.txt", train_percent=config ["train_split"]) # replace with your filename
     
     # prepare data loader
     train_dataloader = get_dataloader(file_path=train_path, seq_len=config["seq_len"], batch_size=config["batch_size"])

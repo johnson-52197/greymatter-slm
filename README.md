@@ -3,7 +3,11 @@
 GreyMatter is a custom Transformer-based language model implemented from scratch in PyTorch for learning and research purposes.
 It includes pretraining on a large web dataset and supervised fine-tuning (SFT) on conversational data, similar to the pipeline used in modern LLM development.
 
-### Features
+### Hugging Face Repository
+
+- Model and weights: [greymatter-123M on Hugging Face 🤗](https://huggingface.co/johnsonarokiadoss52197/greymatter-123M/tree/main)
+
+### Features 🚀
 
 - Implemented from scratch in PyTorch (no Hugging Face Transformers).
 - Byte-Pair Encoding (BPE) tokenizer trained on 1.1B tokens.
@@ -24,7 +28,7 @@ It includes pretraining on a large web dataset and supervised fine-tuning (SFT) 
 - Further reduced perplexity on both train and validation sets.
 
 
-### Repository Structure
+### Repository Structure 📦
 ```
 .
 ├── dataset.py                  # BPE tokenizer + dataset loader
@@ -36,7 +40,7 @@ It includes pretraining on a large web dataset and supervised fine-tuning (SFT) 
 └── README.md                   # Project documentation
 ```
 
-### Model Configuration
+### Model Configuration ⚙️
 ```python
 config = {
     'vocab_size': 25000,
@@ -58,7 +62,7 @@ config = {
 - Pretraining tokens: 1.1B
 - Effective batch size: 64 (with gradient accumulation)
 
-### Usage
+### Usage 🔧
 > Note: Prepare dataset using train_tokenizer.py (download parquet files)
 1. Pretraining
 ```bash
@@ -73,7 +77,7 @@ python sft.py
 ```bash
 python inference.py
 ```
-### Results
+### Results 📈
 
 Pretraining: Achieved significant reduction in perplexity on Falcon RefinedWeb subset.
 ![Pretraining loss curve](assets/pretraining-loss-curve-grematter.png)
